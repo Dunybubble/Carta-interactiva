@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Carta secreta 💌</title>
+
+  <style>
+    body {
+      background: linear-gradient(#ff9a9e, #fad0c4);
+      text-align: center;
+      font-family: Arial;
+    }
+
+    #login {
+      margin-top: 100px;
+    }
+
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      margin: 5px;
+    }
+
+    button {
+      background: red;
+      color: white;
+    }
+
+    #carta {
+      display: none;
+      margin-top: 50px;
+      animation: aparecer 2s;
+    }
+
+    @keyframes aparecer {
+      from {opacity: 0; transform: scale(0.5);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    .sobre {
+      width: 200px;
+      height: 150px;
+      background: white;
+      margin: auto;
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .sobre::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 100px solid transparent;
+      border-right: 100px solid transparent;
+      border-bottom: 75px solid pink;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="login">
+  <h2>🔒 Carta secreta</h2>
+  <input type="password" id="clave" placeholder="Contraseña">
+  <br>
+  <button onclick="entrar()">Entrar</button>
+</div>
+
+<div id="carta">
+  <h2>💌 Toca el sobre</h2>
+
+  <div class="sobre" onclick="abrirCarta()"></div>
+
+  <div id="mensaje" style="display:none;">
+    <h3>Para ti ❤️</h3>
+    <p>Desde que llegaste… todo se siente diferente y quiero decirte que te aprecio mucho ♡</p>
+
+    <iframe width="300" height="200"
+    src="https://youtu.be/oZ2llDAs-g4?si=ZfNj3lD475nVUmhe">
+    </iframe>
+
+  </div>
+</div>
+
+<script>
+function entrar() {
+  var clave = document.getElementById("clave").value;
+
+  if(clave === "1234") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("carta").style.display = "block";
+  } else {
+    alert("Contraseña incorrecta 😢");
+  }
+}
+
+function abrirCarta() {
+  document.getElementById("mensaje").style.display = "block";
+}
+</script>
+
+</body>
+</html>
